@@ -6,8 +6,17 @@ const contactRoutes = require('./routes/contacts');
 
 const app = express();
 
-// Middleware
-app.use(cors());
+// Configure CORS for both local and production
+const allowedOrigins = [
+  'http://localhost:3000',           // Local development
+  'http://localhost:5000',           // Local backend
+  process.env.FRONTEND_URL           // Production frontend (set in deployment)
+].filter(Boolean);
+
+app.use(cors({
+  origin: allowedOrigins.length > 0 ? allowedOrigins : '*',
+  credentials: true
+}));
 app.use(express.json());
 
 // MongoDB Connection

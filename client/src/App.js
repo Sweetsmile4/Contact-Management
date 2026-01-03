@@ -17,7 +17,8 @@ function App() {
   const fetchContacts = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('/api/contacts');
+      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+      const response = await axios.get(`${apiUrl}/api/contacts`);
       if (response.data.success) {
         setContacts(response.data.data);
       }
@@ -30,7 +31,8 @@ function App() {
 
   const handleAddContact = async (formData) => {
     try {
-      const response = await axios.post('/api/contacts', formData);
+      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+      const response = await axios.post(`${apiUrl}/api/contacts`, formData);
       if (response.data.success) {
         setContacts([response.data.data, ...contacts]);
         setSuccessMessage('Contact added successfully!');
@@ -43,7 +45,8 @@ function App() {
 
   const handleDeleteContact = async (id) => {
     try {
-      const response = await axios.delete(`/api/contacts/${id}`);
+      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+      const response = await axios.delete(`${apiUrl}/api/contacts/${id}`);
       if (response.data.success) {
         setContacts(contacts.filter(contact => contact._id !== id));
         setSuccessMessage('Contact deleted successfully!');
